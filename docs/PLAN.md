@@ -107,6 +107,7 @@ Each is a statement about where the evidence stops.
 | Item | State |
 |---|---|
 | The review findings | [ARCHITECTURE.md](ARCHITECTURE.md), "Review": the places where the code is harder to change than it should be. The two winit drivers became one (`mb-driver`), and the platform's state is carried in `GameCtx`; the rest are not acted on. |
+| No sound in Firefox for Android | Seen once by the owner (2026-11-17), first visit in a private window: silent after the image was picked, taps did not help, leaving the app and coming back did. Not reproduced; Chrome on the phone not tried. |
 | Tilt without readings | If the device never delivers sensor readings there is no stick to fall back on until the player switches Options -> Controls back. |
 | Phones | Nothing ran on a real phone. The file chooser asks for `application/octet-stream`; a file manager that reports the image under another type greys it out, hence the "show all files" button. |
 | Continue rule | "Continue resets the score and keeps the bananas", game over, five continues and the 1UP per 100 bananas come from memory of the original, not from a source. |
