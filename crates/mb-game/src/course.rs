@@ -269,8 +269,7 @@ impl Course {
     fn find_jump(&self, info: &AdvanceInfo) -> Option<(usize, u32)> {
         let mut prev_if = false;
         let mut cond = false;
-        for i in self.script_index..self.script.len() {
-            let cmd = self.script[i];
+        for (i, &cmd) in self.script.iter().enumerate().skip(self.script_index) {
             match cmd {
                 Op::CourseEnd | Op::Floor(_) => return None,
                 c if c.is_if() => {
@@ -294,8 +293,8 @@ impl Course {
             return None;
         }
         let mut count = 0;
-        for i in from..self.script.len() {
-            match self.script[i] {
+        for (i, cmd) in self.script.iter().enumerate().skip(from) {
+            match cmd {
                 Op::CourseEnd => return None,
                 Op::Floor(_) => {
                     count += 1;
