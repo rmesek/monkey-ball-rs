@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0
+
+Release candidate of 2026-11-17, not yet released: it is tagged once the project owner has tried it by hand
+and confirmed it.
+
+For a player:
+
+- **The recentre button works while held** when the device's tilt steers: for as long as it is held, the
+  pose the device is in counts as level, so the player can move the phone to another comfortable pose and
+  let go there. A tap levels the pose as before. The fly-in and every retry still level it on their own.
+
+For an app built on the crates:
+
+- Nothing to change: while the button is held the game posts `Command::CalibrateTilt` every frame, which a
+  platform already handles.
+
 ## 1.0.0
 
 Released 2026-10-26, after the project owner tried the release candidate by hand and confirmed it.

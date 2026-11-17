@@ -3,10 +3,11 @@
 What the project is for, what works, what nobody has checked, what is open and what was decided. How the
 code is put together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-**Version 1.0.0**, released on 2026-10-26 after the owner tried it by hand. It is the version the Android
-app (`monkey-ball-android`, a repository of its own that takes this one as a submodule) is built on
-([ARCHITECTURE.md](ARCHITECTURE.md), "Adding Android"). What each version contains:
-[CHANGELOG.md](../CHANGELOG.md).
+**Version 1.1.0**, release candidate of 2026-11-17: all gates pass, not tagged until the owner has tried it
+by hand. It holds the recentre button's new behaviour (the pose is level for as long as the button is
+held), for the Android app (`monkey-ball-android`, a repository of its own that takes this one as a
+submodule and is built on 1.0.0; [ARCHITECTURE.md](ARCHITECTURE.md), "Adding Android"). What each version
+contains: [CHANGELOG.md](../CHANGELOG.md).
 
 ## Goal
 
@@ -44,9 +45,10 @@ its voices, jingles, menu music, minigames).
 | The desktop program | `mb-desktop` | the kill test |
 | The static site | `mb-web`, `web/` | `scripts/web-e2e.ts` |
 
-Last run of everything, 2026-10-26 (the 1.0.0 candidate), Windows 11, USA disc: `cargo xtask ci` passes
-with 549 tests; `deno run -A scripts/web-e2e.ts` passes its 93 checks in Chrome 155; the desktop program
-imported into an empty data folder in its window and played a course (vsync at 239 Hz, 60 Hz simulation).
+Last run of everything, 2026-11-17 (the 1.1.0 candidate), Windows 11, USA disc, Rust 1.100: `cargo xtask
+ci` passes with 550 tests; `cargo xtask build-web` makes a wasm module of 4 005 686 bytes (budget
+4 127 298); `deno run -A scripts/web-e2e.ts` passes its 93 checks in Chrome 157. The desktop program was
+last played by hand for 1.0.0 (2026-10-26).
 
 ## Budgets
 
