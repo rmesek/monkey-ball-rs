@@ -17,9 +17,11 @@ use std::sync::Mutex;
 use mb_app::autopilot::Autopilot;
 use mb_app::content::{Content, open_disc_image};
 use mb_app::headless::{FRAME, Headless};
+use mb_app::host::Command;
 use mb_app::input::{Action, Axis};
 use mb_app::menu::Menu;
 use mb_engine::Phase;
+use mb_game::progress::ControlMode;
 use mb_game::{Difficulty, MemoryStorage, Profile, Storage};
 use mb_render::Camera;
 use mb_render::glam::Vec3;
@@ -1963,4 +1965,38 @@ fn cutting_the_capture_to_the_mirror_changes_no_pixel() {
     assert!(frames >= 120, "{frames} frames showed a mirror");
     assert!(saved * 10 >= whole_draws, "saved {saved} of {whole_draws}");
     h.shutdown();
+}
+
+#[test]
+fn the_recentre_button_levels_the_pose_for_as_long_as_it_is_held() {
+    let _gpu = GPU.lock().unwrap_or_else(|e| e.into_inner());
+    let storage = SharedStorage::default();
+    let mut profile = Profile::default();
+    profile.settings.control_mode = ControlMode::Tilt;
+    profile.save(&mut storage.clone()).unwrap();
+    let Some(mut h) = start(&storage) else {
+        return;
+    };
+    h.host.caps.tilt = true;
+    start_beginner_course(&mut h);
+    h.step(FRAME).unwrap();
+    h.host.drain();
+    let calibrated = |h: &mut Headless| h.host.drain().contains(&Command::CalibrateTilt);
+
+    // While the player holds the button and moves the device, every frame takes the pose as level.
+    h.input.set_action(Action::Recenter, true);
+    for frame in 0..5 {
+        h.step(FRAME).unwrap();
+        assert!(calibrated(&mut h), "held, frame {frame}");
+    }
+    // Let go: the last pose stays level and steering resumes from it.
+    h.input.set_action(Action::Recenter, false);
+    h.step(FRAME).unwrap();
+    assert!(!calibrated(&mut h));
+    assert_eq!(view_phase(&h), Phase::Intro, "still the fly-in, no GO");
+    h.shutdown();
+}
+
+fn view_phase(h: &Headless) -> Phase {
+    h.top().unwrap().play_view().unwrap().sim.phase
 }

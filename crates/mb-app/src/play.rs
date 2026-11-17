@@ -523,7 +523,9 @@ impl Game for PlayState {
         ctx.input.request_virtual_controls(self.pause.is_none());
         let tilt = self.tilt_steering(ctx.host.caps);
         ctx.input.request_tilt_steering(tilt);
-        if tilt && self.pause.is_none() && ctx.input.pressed(Action::Recenter) {
+        // Held, the button keeps taking the pose as level, so the player can move the device to another
+        // comfortable pose and let go; a tap is the same thing for one frame.
+        if tilt && self.pause.is_none() && ctx.input.held(Action::Recenter) {
             ctx.host.post(Command::CalibrateTilt);
         }
         let retry_available = self.retry_available();

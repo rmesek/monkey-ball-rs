@@ -123,7 +123,7 @@ impl Layout {
 
     /// On-screen action buttons, bottom-right, stacked in a column from the bottom. Each is at least the
     /// minimum tap size. Gameplay only needs pause; the stick does the rest. While the device's tilt steers
-    /// (`tilt`) there is no stick, and a second button takes the current pose as level.
+    /// (`tilt`) there is no stick, and a second button takes the current pose as level while it is held.
     pub fn buttons(&self, tilt: bool) -> Vec<(Action, Rect)> {
         let s = self.safe_rect();
         let size = self.button_size();

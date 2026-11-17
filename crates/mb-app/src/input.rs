@@ -31,7 +31,8 @@ pub enum Action {
     Confirm,
     Cancel,
     Pause,
-    /// Take the pose the device is held in now as level (on-screen button while steering by tilt).
+    /// Take the pose the device is held in as level, for as long as it is held (on-screen button while
+    /// steering by tilt).
     Recenter,
     /// The game's action button where it is not also "confirm": Space, Z, and a touch on the play area
     /// outside the stick and the buttons. See [`InputState::primary_held`].

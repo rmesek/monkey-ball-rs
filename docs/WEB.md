@@ -244,7 +244,8 @@ page (main.js + wasm)
 * A hidden page (another tab or app in front) produces no frames, stops its audio clock and pauses the stage;
   nothing runs on a timer while the game is up.
 * Options: fullscreen (with an attempt to lock landscape), controls by device tilt (calibrated to the pose
-  the device is held in when a stage starts; iOS asks for permission at the next tap), reflections, remove
+  the device is held in when a stage starts, and to the pose it is moved to while the recentre button is
+  held; iOS asks for permission at the next tap), reflections, remove
   game data, erase save data.
 * **Reflections** (on by default on every platform; kept in the save, so it survives a reload and comes
   out as on from a save 0.1.0 wrote) draws the mirror floors of the 37 stages that have one, with one more

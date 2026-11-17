@@ -7,7 +7,8 @@
 //! is how far the page is rotated from the device's natural orientation (0, 90, 180, 270).
 //!
 //! Steering is relative to the pose the device was held in at the last [`TiltSteering::calibrate`] (the
-//! start of a stage), so the player can hold the phone however is comfortable.
+//! start of a stage, and every frame while the recentre button is held), so the player can hold the phone
+//! however is comfortable.
 
 use crate::input::{Axis, InputState};
 
