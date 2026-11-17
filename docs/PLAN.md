@@ -3,8 +3,7 @@
 What the project is for, what works, what nobody has checked, what is open and what was decided. How the
 code is put together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-**Version 1.1.0**, release candidate of 2026-11-17: all gates pass, not tagged until the owner has tried it
-by hand. It holds the recentre button's new behaviour (the pose is level for as long as the button is
+**Version 1.1.0**, released on 2026-11-17 after the owner tried it by hand. It holds the recentre button's new behaviour (the pose is level for as long as the button is
 held), for the Android app (`monkey-ball-android`, a repository of its own that takes this one as a
 submodule and is built on 1.0.0; [ARCHITECTURE.md](ARCHITECTURE.md), "Adding Android"). What each version
 contains: [CHANGELOG.md](../CHANGELOG.md).

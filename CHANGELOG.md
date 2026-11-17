@@ -2,8 +2,7 @@
 
 ## 1.1.0
 
-Release candidate of 2026-11-17, not yet released: it is tagged once the project owner has tried it by hand
-and confirmed it.
+Released 2026-11-17, after the project owner tried the release candidate by hand and confirmed it.
 
 For a player:
 
