@@ -453,25 +453,34 @@ pub fn draw_arrow(p: &mut Painter, rect: Rect, dir: (i32, i32), color: Color) {
     const BARS: usize = 7;
     let size = rect.w.min(rect.h) * 0.42;
     let (cx, cy) = rect.center();
-    let thick = size / BARS as f32;
+    let (centre, sign) = if dir.1 != 0 { (cy, dir.1) } else { (cx, dir.0) };
+    // Where the bars meet along the arrow, from the tip, on whole pixels: each bar ends exactly where the
+    // next begins. (Overlapping bars showed as brighter stripes on a translucent arrow, the dim ones.)
+    let edge = |i: usize| (centre + (0.5 - i as f32 / BARS as f32) * size * sign as f32).round();
     for i in 0..BARS {
         // Bar `i` counts from the tip; it is as long as it is far from the tip.
         let t = (i as f32 + 0.5) / BARS as f32;
-        let along = (0.5 - t) * size;
         let across = size * 2.0 * t;
+        let (a, b) = (edge(i), edge(i + 1));
+        let (start, along) = (a.min(b), (a - b).abs());
+        if along <= 0.0 {
+            continue;
+        }
         let r = if dir.1 != 0 {
+            let x = (cx - across / 2.0).round();
             Rect {
-                x: cx - across / 2.0,
-                y: cy + along * dir.1 as f32 - thick / 2.0,
-                w: across,
-                h: thick + 0.5,
+                x,
+                y: start,
+                w: (cx + across / 2.0).round() - x,
+                h: along,
             }
         } else {
+            let y = (cy - across / 2.0).round();
             Rect {
-                x: cx + along * dir.0 as f32 - thick / 2.0,
-                y: cy - across / 2.0,
-                w: thick + 0.5,
-                h: across,
+                x: start,
+                y,
+                w: along,
+                h: (cy + across / 2.0).round() - y,
             }
         };
         p.rect(r, color);
