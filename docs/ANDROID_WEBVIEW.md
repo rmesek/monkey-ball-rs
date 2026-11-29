@@ -80,7 +80,9 @@ override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>
     pickFile.launch(arrayOf("*/*"))        // ActivityResultContracts.OpenDocument()
     return true
 }
-// in the result callback:  pending?.onReceiveValue(if (uri != null) arrayOf(uri) else null); pending = null
+// in the result callback: null on cancel; otherwise, on a background thread, copy the document into the
+// app's cache (from its file descriptor: FileChannel.transferTo) and answer with Uri.fromFile(copy),
+// or with the document's own uri if the copy fails
 ```
 
 * Ask for `*/*`. Do not use `params.createIntent()` or the accept types: `.rvz` and `.gcm` have no
@@ -88,11 +90,17 @@ override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>
   reason the page drops its own extension filter on touch devices, **[checked]** in `main.js`.) The page
   judges the file by its content and says exactly what is wrong with a wrong one.
 * Always answer the callback, with `null` when the user cancels, or the input stays dead.
-* The page reads the file in slices through the content URI; the 475 MB file is never loaded whole
+* The page reads the file a megabyte at a time (`Blob.slice`); the 475 MB file is never loaded whole
   (**[checked]**: the import adds about 130 MB to the browser's memory at its peak on desktop).
+* **Hand the page a copy in the app's cache, not the document.** From a document's `content://` address
+  every slice was so slow in the web view that the import took 73 to 80 s on an emulator and about 2
+  minutes on a phone; from the copy it takes 5 s, and the copy 1.5 s (**[emulator]**, 497 MB RVZ;
+  `monkey-ball-android` does this). Delete the copy when the activity ends: without stored game data the
+  page reads from it for the whole session. The file chooser accepts a `file://` answer with
+  `allowFileAccess` off.
 * When the page can store the game data (see below) it needs the file only during the import, a few
-  seconds. When it cannot, it keeps reading from the file for the whole session, so the URI permission must
-  last as long as the activity. If the file disappears or the permission ends, the page shows "The game
+  seconds. When it cannot, it keeps reading from the file for the whole session, so the file (or the URI
+  permission, without a copy) must last as long as the activity. If the file disappears or the permission ends, the page shows "The game
   file can no longer be read" with one button that returns to the chooser (**[checked]** by deleting the
   file under a running session).
 
