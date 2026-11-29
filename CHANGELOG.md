@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.1
+
+Released 2026-11-29 at the project owner's request. No code changed since 1.1.0, which the owner tried by
+hand; the Android app (`monkey-ball-android`) pins this version so that its submodule carries the current
+documentation.
+
+- **Documentation:** the Android app runs natively on an emulator and a phone, and shows the site in a
+  WebView on an emulator (PLAN.md, ARCHITECTURE.md, README). [docs/ANDROID_WEBVIEW.md](docs/ANDROID_WEBVIEW.md)
+  says what the emulator showed: "back" through `mbBack()`, not `WebView.canGoBack()`, which missed the
+  page's history entry; keys from `adb shell input keyevent` have an empty `KeyboardEvent.code` and do
+  nothing in the game.
+- PLAN.md lists the silent first visit in Firefox for Android as an open item.
+
 ## 1.1.0
 
 Released 2026-11-17, after the project owner tried the release candidate by hand and confirmed it.

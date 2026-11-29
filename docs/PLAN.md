@@ -3,9 +3,10 @@
 What the project is for, what works, what nobody has checked, what is open and what was decided. How the
 code is put together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-**Version 1.1.0**, released on 2026-11-17 after the owner tried it by hand. It holds the recentre
-button's new behaviour (the pose is level for as long as the button is held), for the Android app
-(`monkey-ball-android`, a repository of its own that takes this one as a submodule at 1.1.0;
+**Version 1.1.1**, released on 2026-11-29 at the owner's request: the code of 1.1.0 (released on
+2026-11-17 after the owner tried it by hand: the recentre button levels the pose for as long as it is
+held) with the documentation of the Android app, which runs natively and in a WebView
+(`monkey-ball-android`, a repository of its own that takes this one as a submodule at 1.1.1;
 [ARCHITECTURE.md](ARCHITECTURE.md), "Adding Android"). What each version
 contains: [CHANGELOG.md](../CHANGELOG.md).
 
@@ -45,9 +46,9 @@ its voices, jingles, menu music, minigames).
 | The desktop program | `mb-desktop` | the kill test |
 | The static site | `mb-web`, `web/` | `scripts/web-e2e.ts` |
 
-Last run of everything, 2026-11-17 (the 1.1.0 candidate), Windows 11, USA disc, Rust 1.100: `cargo xtask
-ci` passes with 550 tests; `cargo xtask build-web` makes a wasm module of 4 005 686 bytes (budget
-4 127 298); `deno run -A scripts/web-e2e.ts` passes its 93 checks in Chrome 157. The desktop program was
+Last run of everything, 2026-11-29 (1.1.1), Windows 11, USA disc, Rust 1.100: `cargo xtask
+ci` passes with 550 tests; `cargo xtask build-web` makes a wasm module of 4 005 575 bytes (budget
+4 127 298); `deno run -A scripts/web-e2e.ts` passes its 93 checks in Chrome 158. The desktop program was
 last played by hand for 1.0.0 (2026-10-26).
 
 ## Budgets
@@ -57,7 +58,7 @@ cause, with the reason in the message.
 
 | What | Limit | Now | Enforced by |
 |---|---|---|---|
-| wasm module | 4 127 298 bytes | 4 019 102 bytes | `WASM_BUDGET_BYTES` in `xtask/src/main.rs`: the build fails above it |
+| wasm module | 4 127 298 bytes | 4 005 575 bytes | `WASM_BUDGET_BYTES` in `xtask/src/main.rs`: the build fails above it |
 | Game pack | 382 files, 144 084 942 bytes | the same | `the_import_copies_exactly_what_the_game_reads` |
 | Draw calls per stage, fly-in and play | the recorded table `DRAWS` | 25 517 / 23 343 over the 109 stages | `every_stage_draws_what_is_recorded_outside_the_particles` |
 | Draw calls of particles | 12 | at most 11 | `particles_add_at_most_twelve_draws_at_their_peak` |
@@ -85,7 +86,7 @@ Each is described once, with its reason, in the file named.
 
 Each is a statement about where the evidence stops.
 
-* **Devices and browsers.** Here, only Chrome 154 to 157 on Windows 11 and the Windows desktop program were
+* **Devices and browsers.** Here, only Chrome 154 to 158 on Windows 11 and the Windows desktop program were
   run; the owner opened the site once in Firefox for Android. The native Android app runs on one phone (see
   "Android"). Not an Android WebView, iOS, Safari, or a real gamepad.
 * **Linux and macOS** desktop builds, and both CI workflows, have never run.

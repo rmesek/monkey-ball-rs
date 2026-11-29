@@ -158,7 +158,7 @@ library only.
 
 ## Android
 
-The Android app is written in its own repository, `monkey-ball-android`, on top of version 1.1.0 of this
+The Android app is written in its own repository, `monkey-ball-android`, on top of version 1.1.1 of this
 one. It can show the game in two ways, and this repository gives it both:
 
 - **In a WebView:** the built `target/site`, unchanged; [docs/ANDROID_WEBVIEW.md](docs/ANDROID_WEBVIEW.md)
