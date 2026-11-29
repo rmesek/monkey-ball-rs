@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.2
+
+Released 2026-11-29, after the project owner tried the release candidate by hand and confirmed it.
+
+For a player:
+
+- **The frame timing overlay (`?fps=1`) stays on a phone's screen:** its long lines wrap within the width
+  of the screen instead of running off its edge. The browser test checks it on a phone-sized screen.
+- **The dim page arrows of a scrolling list have no light stripes:** the bars an arrow is made of overlapped
+  by half a pixel, which showed through the translucent colour of an arrow at the end of the list. They now
+  meet on whole pixels.
+
+For a developer:
+
+- The browser test keeps the page focused (`Emulation.setFocusEmulationEnabled`): clicking another window
+  during the run no longer pauses the stage under test and derails it.
+
+For an app built on the crates or the site:
+
+- [docs/ANDROID_WEBVIEW.md](docs/ANDROID_WEBVIEW.md): hand the page a copy of the picked file in the app's
+  cache, not the document's `content://` address. From the document every slice the page reads was so slow
+  in a web view that the import took 73 to 80 s on an emulator and about 2 minutes on a phone; from the
+  copy it takes 5 s, and the copy 1.5 s.
+
 ## 1.1.1
 
 Released 2026-11-29 at the project owner's request. No code changed since 1.1.0, which the owner tried by
