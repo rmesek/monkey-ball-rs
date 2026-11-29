@@ -552,6 +552,11 @@ try {
         await p.tap(206, 699); // Reflections (the sixth row; a row and its gap are 88 px here)
         await sleep(500);
         check("touch: a tap on the Reflections row turns it off and saves at once", opened === "menu: options" && (await savedSetting(p, "reflections")) === "0", `${opened}; saved: reflections ${await savedSetting(p, "reflections")}`);
+        // The frame timing overlay (?fps=1) with lines as long as play gives them: on the screen, not past its edge.
+        const fpsBox = await p.ev(`(() => { const e = document.getElementById('fps'); const was = [e.hidden, e.textContent]; e.hidden = false;
+          e.textContent = '119.0 fps | frame avg 8.40 p99 9.20 worst 41.50 ms | long 2/1024\\nticks/frame 0:511 1:511 2:1 3+:1 | draws 184 binds 61 | upload 12.3 KiB | wakeups 1.0';
+          const r = e.getBoundingClientRect(); [e.hidden, e.textContent] = was; return [Math.round(r.left), Math.round(r.right), innerWidth]; })()`);
+        check("touch: the frame timing overlay fits a phone-sized screen", fpsBox[0] >= 0 && fpsBox[1] <= fpsBox[2], `from ${fpsBox[0]} to ${fpsBox[1]} px of ${fpsBox[2]}`);
         await p.tap(42, 36); // Back
         await p.send("Emulation.clearDeviceMetricsOverride");
         await p.send("Emulation.setTouchEmulationEnabled", { enabled: false });
