@@ -87,12 +87,13 @@ Rules that keep this true:
   what the browser does differently (the surface it keeps, the animation frame that paces it).
 * What a platform cannot do is a `host::Caps` flag the menus read, never a `cfg` in a state.
 * `cargo xtask ci` compiles `mb-app` and everything under it for `aarch64-linux-android`, so shared code
-  cannot quietly become desktop-only. It is a compile check; nothing has run on a phone.
+  cannot quietly become desktop-only. It is a compile check; what runs on Android is the app in its own repository.
 
 ## Adding Android
 
 The Android app lives in a repository of its own (`monkey-ball-android`) and takes this one as a git
-submodule at a tagged version; none of its code is here, and nothing here has run on a phone. What the
+submodule at a tagged version; none of its code is here. Its native way runs on a phone (it follows the
+steps below with winit's `android-game-activity` backend); its WebView way is not written yet. What the
 crates give it, in both ways the app can run the game:
 
 | | In a WebView | Native (Vulkan, GLES as fallback) |
@@ -101,15 +102,15 @@ crates give it, in both ways the app can run the game:
 | Rust to write | none | the entry point, the `Platform`, the data directory |
 | Game data | the page's import, as in a browser | `ImportScreen` copies the image into `game.pack` in the app's files directory, from the file descriptor the document picker hands over (`FileStream::from(File)`, `Importer::open`) |
 | Saves | page storage | `SlotStorage::new(FileStorage::new(<files directory>))` |
-| Sound | Web Audio | `audio_cpal` (AAudio; compiles for Android, never heard) |
+| Sound | Web Audio | `audio_cpal` (AAudio) |
 | Touch, back button | as in the browser | the driver's; the back button arrives as `Cancel` |
 | Leaving the screen | the page's | the driver's: a new surface at `resumed`, device, renderer and states kept |
-| Tilt (gyro) | `deviceorientation`, already there | the sensor through the NDK into `TiltSteering`; the seam is ready, the source is missing |
+| Tilt (gyro) | `deviceorientation`, already there | the app reads the rotation sensor and hands the angles to `TiltSteering` |
 | Gamepads | Gamepad API | missing: `gilrs` has no Android backend |
 | Guide | [ANDROID_WEBVIEW.md](ANDROID_WEBVIEW.md) | the steps below |
 
-**A native app, step by step.** Not compiled here (there is no Android NDK on the machine this was
-written on); each step names the code that already does the same on the desktop.
+**A native app, step by step.** Not compiled here (the gates have no Android NDK); the Android app is
+built this way. Each step names the code that already does the same on the desktop.
 
 1. Depend on `mb-driver`, `mb-app` and `mb-assets` by path, and on `winit` with its
    `android-native-activity` feature ([README](../README.md), "Using the game from another project").
@@ -136,9 +137,10 @@ permission on the original file has to be kept. The pack should be left out of t
 (it is far over the size limit and can be imported again); the saves can stay in. This is the desktop's
 model with another directory, and the code for it is the code the desktop already runs.
 
-What nobody knows until it runs on a phone: the surface made again at `resumed` (no platform here takes
-the surface away), the speed of phone GPUs (the budgets come from desktop Chrome with a CPU throttle),
-`cpal`'s output, and determinism on ARM (`mb-engine/tests/golden.rs` is where a difference would show).
+Seen since in the Android app, on an emulator and one phone: the surface made again at `resumed` (no
+platform here takes the surface away) and `cpal`'s output. Still not known: how phone GPUs compare with
+the budgets (which come from desktop Chrome with a CPU throttle), and determinism on ARM
+(`mb-engine/tests/golden.rs` is where a difference would show).
 
 Two traps for whoever writes it: the engine's trig tables are installed once per process, and an Android
 process outlives its activity; the Android check in the gates compiles `mb-app` only, because `winit`'s

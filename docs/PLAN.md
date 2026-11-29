@@ -3,9 +3,10 @@
 What the project is for, what works, what nobody has checked, what is open and what was decided. How the
 code is put together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-**Version 1.1.0**, released on 2026-11-17 after the owner tried it by hand. It holds the recentre button's new behaviour (the pose is level for as long as the button is
-held), for the Android app (`monkey-ball-android`, a repository of its own that takes this one as a
-submodule and is built on 1.0.0; [ARCHITECTURE.md](ARCHITECTURE.md), "Adding Android"). What each version
+**Version 1.1.0**, released on 2026-11-17 after the owner tried it by hand. It holds the recentre
+button's new behaviour (the pose is level for as long as the button is held), for the Android app
+(`monkey-ball-android`, a repository of its own that takes this one as a submodule at 1.1.0;
+[ARCHITECTURE.md](ARCHITECTURE.md), "Adding Android"). What each version
 contains: [CHANGELOG.md](../CHANGELOG.md).
 
 ## Goal
@@ -84,20 +85,24 @@ Each is described once, with its reason, in the file named.
 
 Each is a statement about where the evidence stops.
 
-* **Devices and browsers.** Only Chrome 154 and 155 on Windows 11 and the Windows desktop program were run. Not a
-  phone, an Android WebView, iOS, Firefox, Safari, or a real gamepad.
+* **Devices and browsers.** Here, only Chrome 154 to 157 on Windows 11 and the Windows desktop program were
+  run; the owner opened the site once in Firefox for Android. The native Android app runs on one phone (see
+  "Android"). Not an Android WebView, iOS, Safari, or a real gamepad.
 * **Linux and macOS** desktop builds, and both CI workflows, have never run.
-* **Android.** The game library compiles for `aarch64-linux-android`. The driver and a linked library were
-  never built for Android (that needs the NDK, which the development machine does not have), and nothing
-  ran on a phone.
+* **Android.** The gates here compile the game library for `aarch64-linux-android` only. The native app
+  (`monkey-ball-android`: the driver in a `GameActivity`, Vulkan with GLES as the fallback) is built with
+  the NDK in its own repository and runs on an emulator, under its instrumented tests, and on one phone,
+  tried by hand: the import, touch, tilt, sound, saves. The site in a WebView has not run.
 * **A surface taken away and given back.** The driver drops the surface at `suspended` and makes a new one
-  at `resumed`; neither the desktop nor the browser does that, so this path has never run.
+  at `resumed`; neither the desktop nor the browser does that. It runs in the Android app only, whenever
+  the app leaves the screen (a test there covers it).
 * **The import screen's way back on the desktop** (a file dialog opened from inside the event loop) was not
   tried by hand; the test drives the same screen without a dialog.
-* **Another architecture.** The simulation ran on x86-64 and wasm32 only.
+* **Another architecture.** The simulation is checked against its hashes on x86-64 and wasm32 only; on
+  arm64 it has run in the Android app without being compared.
 * **The Europe and Japan discs** are accepted by id and untested.
 * **Sound** was verified by measurement (levels, no clipping, the right requests at the right times),
-  never by listening. The new default volume is the old calibrated level under another number.
+  and listened to only in the Android app on a phone, never against the original. The new default volume is the old calibrated level under another number.
 * **How it looks** against the original: no person has compared pictures.
 * **Removing the game data from the options screen on the desktop** has no test; the rest of the desktop's
   import (first run, restart without the image, kills, a cut-short pack) has.
@@ -109,7 +114,7 @@ Each is a statement about where the evidence stops.
 | The review findings | [ARCHITECTURE.md](ARCHITECTURE.md), "Review": the places where the code is harder to change than it should be. The two winit drivers became one (`mb-driver`), and the platform's state is carried in `GameCtx`; the rest are not acted on. |
 | No sound in Firefox for Android | Seen once by the owner (2026-11-17), first visit in a private window: silent after the image was picked, taps did not help, leaving the app and coming back did. Not reproduced; Chrome on the phone not tried. |
 | Tilt without readings | If the device never delivers sensor readings there is no stick to fall back on until the player switches Options -> Controls back. |
-| Phones | Nothing ran on a real phone. The file chooser asks for `application/octet-stream`; a file manager that reports the image under another type greys it out, hence the "show all files" button. |
+| Phones | The native Android app ran on one phone; the site on a phone only once, in Firefox. The file chooser asks for `application/octet-stream`; a file manager that reports the image under another type greys it out, hence the "show all files" button. |
 | Continue rule | "Continue resets the score and keeps the bananas", game over, five continues and the 1UP per 100 bananas come from memory of the original, not from a source. |
 | Largest music track | About 54 MB of float samples in the browser (computed, not measured). |
 | Pack version | `mb_assets::gamepack::VERSION` must be raised when the list of copied files changes; `tests/pack.rs` fails when the count or the bytes change, which is the reminder. |
