@@ -1,8 +1,10 @@
 # Putting the site inside an Android app (WebView)
 
 The static site built into `target/site/` is the whole game for the browser. An Android app can show the same
-files in a `WebView`. This note is for whoever writes that app. Nothing in this repository builds an APK,
-and **nothing here was run on Android**: no device or emulator was used. (The native way, the Rust crates
+files in a `WebView`. This note is for whoever writes that app. Nothing in this repository builds an APK.
+The Android app (`monkey-ball-android`, module `webview/`) follows this note and runs on an Android
+emulator (API 37, WebView 145) under its instrumented tests; what that showed is marked **[emulator]**
+below, and the rest still needs a device. (The native way, the Rust crates
 without a web view, is the other way the Android app can run the game; `docs/ARCHITECTURE.md`, "Adding
 Android", says what it needs and compares the two.) Each statement below is marked
 
@@ -125,15 +127,23 @@ it.
 
 ## Back button
 
-The page keeps one history entry while the game is in a sub-menu or a stage, and none at the title
-(**[checked]**). So:
+Call the page's `mbBack()`: it takes one step back inside the game and returns `false` at the title, where
+the app should act:
 
 ```kotlin
-onBackPressedDispatcher.addCallback(this) { if (webView.canGoBack()) webView.goBack() else finish() }
+onBackPressedDispatcher.addCallback(this) {
+    webView.evaluateJavascript("window.mbBack ? mbBack() : false") { handled -> if (handled != "true") finish() }
+}
 ```
 
-Alternatively call `webView.evaluateJavascript("window.mbBack ? mbBack() : false") { handled -> ... }`:
-`mbBack()` takes one step back inside the game and returns `false` at the title, where the app should act.
+The page also keeps one history entry while the game is in a sub-menu or a stage, and none at the title
+(**[checked]**), but `WebView.canGoBack()` is no guide to it: **[emulator]** the WebView did not report the
+entry the page adds with `history.pushState` to the app (`doUpdateVisitedHistory`), and "back" left the app
+from a sub-menu.
+
+**[emulator]** Key events injected with `adb shell input keyevent` carry no scan code, so their
+`KeyboardEvent.code` is empty in a web view, and the game (winit) reads the physical key from it: such keys
+reach the page and do nothing. A test sends keys as `KeyboardEvent`s with a `code` instead.
 
 ## Pause, resume, losing the renderer
 

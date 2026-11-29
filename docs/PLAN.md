@@ -92,7 +92,8 @@ Each is a statement about where the evidence stops.
 * **Android.** The gates here compile the game library for `aarch64-linux-android` only. The native app
   (`monkey-ball-android`: the driver in a `GameActivity`, Vulkan with GLES as the fallback) is built with
   the NDK in its own repository and runs on an emulator, under its instrumented tests, and on one phone,
-  tried by hand: the import, touch, tilt, sound, saves. The site in a WebView has not run.
+  tried by hand: the import, touch, tilt, sound, saves. Its WebView app shows the site and runs on the
+  emulator under its tests ([ANDROID_WEBVIEW.md](ANDROID_WEBVIEW.md), "[emulator]"); not yet on a phone.
 * **A surface taken away and given back.** The driver drops the surface at `suspended` and makes a new one
   at `resumed`; neither the desktop nor the browser does that. It runs in the Android app only, whenever
   the app leaves the screen (a test there covers it).

@@ -93,7 +93,7 @@ Rules that keep this true:
 
 The Android app lives in a repository of its own (`monkey-ball-android`) and takes this one as a git
 submodule at a tagged version; none of its code is here. Its native way runs on a phone (it follows the
-steps below with winit's `android-game-activity` backend); its WebView way is not written yet. What the
+steps below with winit's `android-game-activity` backend); its WebView way is a second app that shows the built site. What the
 crates give it, in both ways the app can run the game:
 
 | | In a WebView | Native (Vulkan, GLES as fallback) |

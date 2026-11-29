@@ -170,7 +170,7 @@ one. It can show the game in two ways, and this repository gives it both:
   image the player picks. What the app writes is listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
   "Adding Android".
 
-The native way runs on a phone in that repository; the WebView way has not run yet.
+The native way runs on a phone in that repository; the WebView way runs on an emulator.
 
 ## Where to read on
 
