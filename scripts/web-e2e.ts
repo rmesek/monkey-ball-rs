@@ -117,6 +117,9 @@ class Page {
     await p.send("Log.enable");
     await p.send("Runtime.enable");
     await p.send("Page.enable");
+    // The page keeps the focus when the developer clicks another window during the run: losing it pauses a
+    // stage (as it should for a player) and would derail the test. Hiding the page (3b) runs without it.
+    await p.send("Emulation.setFocusEmulationEnabled", { enabled: true });
     return p;
   }
   send(method: string, params: any = {}): Promise<any> {
@@ -433,6 +436,8 @@ try {
 
   // ---- 3b. the page is hidden (another tab in front; a web view's onPause) and shown again -------------------
   await p.waitStatus((x) => /stage 2 .*Playing/.test(x), 15000);
+  // Without the kept focus here: with it the page counts as visible under another tab, too.
+  await p.send("Emulation.setFocusEmulationEnabled", { enabled: false });
   const cover = await p.send("Target.createTarget", { url: "about:blank" });
   const isHidden = await p.wait("document.hidden", 5000);
   await sleep(600);
@@ -443,6 +448,7 @@ try {
   await p.send("Target.closeTarget", { targetId: cover.result.targetId });
   await p.send("Page.bringToFront");
   await p.wait("!document.hidden", 5000);
+  await p.send("Emulation.setFocusEmulationEnabled", { enabled: true });
   await sleep(600);
   const shown = await p.status();
   const shownAudio = JSON.parse((await p.ev("JSON.stringify(mbPerf.audio())")) ?? "{}");
